@@ -1,0 +1,337 @@
+{
+  "nodes": [
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "subtitle": "multi-tier-app-dev-vpc",
+      "icon": "/icons/aws/network/vpc.png",
+      "type": "container"
+    },
+    {
+      "id": "igw",
+      "label": "Internet Gateway",
+      "subtitle": "multi-tier-app-dev-igw",
+      "icon": "/icons/aws/general/internet-gateway.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "above"
+      }
+    },
+    {
+      "id": "public_subnet_1",
+      "label": "Public Subnet",
+      "subtitle": "us-east-1a",
+      "icon": "/icons/aws/network/public-subnet.png",
+      "type": "container",
+      "parentNode": "vpc",
+      "layout": "column"
+    },
+    {
+      "id": "public_subnet_2",
+      "label": "Public Subnet",
+      "subtitle": "us-east-1b",
+      "icon": "/icons/aws/network/public-subnet.png",
+      "type": "container",
+      "parentNode": "vpc",
+      "layout": "column"
+    },
+    {
+      "id": "private_subnet_1",
+      "label": "Private Subnet",
+      "subtitle": "us-east-1a",
+      "icon": "/icons/aws/network/public-subnet.png",
+      "type": "container",
+      "parentNode": "vpc",
+      "layout": "column"
+    },
+    {
+      "id": "private_subnet_2",
+      "label": "Private Subnet",
+      "subtitle": "us-east-1b",
+      "icon": "/icons/aws/network/public-subnet.png",
+      "type": "container",
+      "parentNode": "vpc",
+      "layout": "column"
+    },
+    {
+      "id": "db_subnet_1",
+      "label": "Database Subnet",
+      "subtitle": "us-east-1a",
+      "icon": "/icons/aws/network/public-subnet.png",
+      "type": "container",
+      "parentNode": "vpc"
+    },
+    {
+      "id": "db_subnet_2",
+      "label": "Database Subnet",
+      "subtitle": "us-east-1b",
+      "icon": "/icons/aws/network/public-subnet.png",
+      "type": "container",
+      "parentNode": "vpc"
+    },
+    {
+      "id": "alb",
+      "label": "Application Load Balancer",
+      "subtitle": "multi-tier-app-dev-alb",
+      "icon": "/icons/aws/network/elb-application-load-balancer.png",
+      "parentNode": "public_subnet_1"
+    },
+    {
+      "id": "nat_gw_1",
+      "label": "NAT Gateway",
+      "subtitle": "nat-gw-1",
+      "icon": "/icons/aws/network/nat-gateway.png",
+      "parentNode": "public_subnet_1"
+    },
+    {
+      "id": "nat_gw_2",
+      "label": "NAT Gateway",
+      "subtitle": "nat-gw-2",
+      "icon": "/icons/aws/network/nat-gateway.png",
+      "parentNode": "public_subnet_2"
+    },
+    {
+      "id": "bastion",
+      "label": "Bastion Host",
+      "subtitle": "t3.nano",
+      "icon": "/icons/aws/compute/ec2.png",
+      "parentNode": "public_subnet_2"
+    },
+    {
+      "id": "asg",
+      "label": "Auto Scaling Group",
+      "subtitle": "2-6 instances",
+      "icon": "/icons/aws/management/auto-scaling.png",
+      "parentNode": "private_subnet_1"
+    },
+    {
+      "id": "app_server_1",
+      "label": "Application Server",
+      "subtitle": "t3.micro",
+      "icon": "/icons/aws/compute/ec2.png",
+      "parentNode": "private_subnet_1"
+    },
+    {
+      "id": "app_server_2",
+      "label": "Application Server",
+      "subtitle": "t3.micro",
+      "icon": "/icons/aws/compute/ec2.png",
+      "parentNode": "private_subnet_2"
+    },
+    {
+      "id": "rds",
+      "label": "RDS MySQL",
+      "subtitle": "multi-tier-app-dev-database",
+      "icon": "/icons/aws/database/rds.png",
+      "parentNode": "db_subnet_1"
+    },
+    {
+      "id": "secrets_manager",
+      "label": "Secrets Manager",
+      "subtitle": "DB Password",
+      "icon": "/icons/aws/security/secrets-manager.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "right"
+      }
+    },
+    {
+      "id": "cloudwatch",
+      "label": "CloudWatch",
+      "subtitle": "Monitoring & Logs",
+      "icon": "/icons/aws/management/cloudwatch.png",
+      "position": {
+        "relativeTo": "secrets_manager",
+        "side": "below"
+      }
+    },
+    {
+      "id": "waf",
+      "label": "WAF",
+      "subtitle": "Web Application Firewall",
+      "icon": "/icons/aws/security/waf.png",
+      "position": {
+        "relativeTo": "alb",
+        "side": "above"
+      }
+    },
+    {
+      "id": "kms",
+      "label": "KMS",
+      "subtitle": "Customer Managed Key",
+      "icon": "/icons/aws/ml/q.png",
+      "position": {
+        "relativeTo": "secrets_manager",
+        "side": "above"
+      }
+    },
+    {
+      "id": "acm",
+      "label": "Certificate Manager",
+      "subtitle": "SSL/TLS Certificates",
+      "icon": "/icons/aws/security/certificate-manager.png",
+      "position": {
+        "relativeTo": "kms",
+        "side": "right"
+      }
+    },
+    {
+      "id": "lambda_rotation",
+      "label": "Lambda",
+      "subtitle": "Secret Rotation",
+      "icon": "/icons/aws/compute/lambda.png",
+      "position": {
+        "relativeTo": "secrets_manager",
+        "side": "below"
+      }
+    },
+    {
+      "id": "default_sg",
+      "label": "Default Security Group",
+      "subtitle": "All Traffic Blocked",
+      "icon": "/icons/aws/security/security-hub.png",
+      "parentNode": "vpc"
+    }
+  ],
+  "edges": [
+    {
+      "id": "igw_to_vpc",
+      "source": "igw",
+      "target": "vpc",
+      "label": "routes to"
+    },
+    {
+      "id": "alb_to_app1",
+      "source": "alb",
+      "target": "app_server_1",
+      "label": "forwards traffic"
+    },
+    {
+      "id": "alb_to_app2",
+      "source": "alb",
+      "target": "app_server_2",
+      "label": "forwards traffic"
+    },
+    {
+      "id": "app1_to_rds",
+      "source": "app_server_1",
+      "target": "rds",
+      "label": "queries"
+    },
+    {
+      "id": "app2_to_rds",
+      "source": "app_server_2",
+      "target": "rds",
+      "label": "queries"
+    },
+    {
+      "id": "app1_to_secrets",
+      "source": "app_server_1",
+      "target": "secrets_manager",
+      "label": "retrieves password"
+    },
+    {
+      "id": "app2_to_secrets",
+      "source": "app_server_2",
+      "target": "secrets_manager",
+      "label": "retrieves password"
+    },
+    {
+      "id": "nat1_to_private1",
+      "source": "nat_gw_1",
+      "target": "private_subnet_1",
+      "label": "provides internet"
+    },
+    {
+      "id": "nat2_to_private2",
+      "source": "nat_gw_2",
+      "target": "private_subnet_2",
+      "label": "provides internet"
+    },
+    {
+      "id": "bastion_to_app1",
+      "source": "bastion",
+      "target": "app_server_1",
+      "label": "SSH access"
+    },
+    {
+      "id": "bastion_to_app2",
+      "source": "bastion",
+      "target": "app_server_2",
+      "label": "SSH access"
+    },
+    {
+      "id": "bastion_to_rds",
+      "source": "bastion",
+      "target": "rds",
+      "label": "DB admin"
+    },
+    {
+      "id": "asg_manages_app1",
+      "source": "asg",
+      "target": "app_server_1",
+      "label": "manages"
+    },
+    {
+      "id": "asg_manages_app2",
+      "source": "asg",
+      "target": "app_server_2",
+      "label": "manages"
+    },
+    {
+      "id": "cloudwatch_monitors_vpc",
+      "source": "cloudwatch",
+      "target": "vpc",
+      "label": "monitors"
+    },
+    {
+      "id": "cloudwatch_monitors_apps",
+      "source": "cloudwatch",
+      "target": "asg",
+      "label": "monitors"
+    },
+    {
+      "id": "cloudwatch_monitors_rds",
+      "source": "cloudwatch",
+      "target": "rds",
+      "label": "monitors"
+    },
+    {
+      "id": "waf_protects_alb",
+      "source": "waf",
+      "target": "alb",
+      "label": "protects"
+    },
+    {
+      "id": "kms_encrypts_secrets",
+      "source": "kms",
+      "target": "secrets_manager",
+      "label": "encrypts"
+    },
+    {
+      "id": "kms_encrypts_rds",
+      "source": "kms",
+      "target": "rds",
+      "label": "encrypts"
+    },
+    {
+      "id": "acm_secures_alb",
+      "source": "acm",
+      "target": "alb",
+      "label": "provides TLS"
+    },
+    {
+      "id": "lambda_rotates_secret",
+      "source": "lambda_rotation",
+      "target": "secrets_manager",
+      "label": "rotates"
+    },
+    {
+      "id": "kms_encrypts_logs",
+      "source": "kms",
+      "target": "cloudwatch",
+      "label": "encrypts logs"
+    }
+  ],
+  "name": "AWS Multi-Tier Application Architecture"
+}
